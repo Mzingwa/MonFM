@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon FM Radio - Communication Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dashboard-page">
+    <!-- Enhanced Header -->
+    <div class="header">
+        <div class="logo-section">
+            <div class="logo-circle">Mon<br>FM</div>
+            <div class="station-info">
+                <div class="station-name">Mon FM Radio</div>
+                <div class="frequency">100.5 MHZ - KASULU KIGOMA</div>
+                <div class="tagline">Jisikie wa Tofauti</div>
+            </div>
+        </div>
+
+        <div class="header-center">
+            <div class="live-time" id="liveTime">00:00:00</div>
+            <div class="date-display" id="dateDisplay">Loading...</div>
+            <div class="on-air-indicator">
+                🔴 LIVE ON AIR
+            </div>
+        </div>
+
+        <div class="user-info-section">
+            <div class="user-card">
+                <div class="user-avatar" id="userAvatar">
+                    JD
+                    <div class="status-indicator available" id="userStatusIndicator"></div>
+                </div>
+                <div class="user-details">
+                    <div class="user-name" id="dashboardUserName">John Doe</div>
+                    <div class="user-role" id="dashboardUserRole">Program Manager</div>
+                </div>
+                <div class="status-controls">
+                    <select class="status-select" id="statusSelect">
+                        <option value="available">🟢 Available</option>
+                        <option value="busy">🟡 Busy</option>
+                        <option value="away">⚫ Away</option>
+                        <option value="on-air">🔴 On Air</option>
+                    </select>
+                </div>
+            </div>
+            <button class="logout-btn" id="logoutBtn">
+                🚪 Logout
+            </button>
+        </div>
+    </div>
+
+    <!-- Enhanced Navigation Tabs -->
+    <div class="nav-tabs">
+        <button class="tab-btn active" data-tab="mainChat">💬 Main Chat</button>
+        <button class="tab-btn" data-tab="privateMessages">📩 Private Messages</button>
+        <button class="tab-btn" data-tab="noticeBoard">📋 Notice Board</button>
+        <button class="tab-btn" data-tab="adminPanel" id="adminPanelTab" style="display:none;">⚙️ Admin Panel</button>
+    </div>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Enhanced Sidebar -->
+        <div class="sidebar">
+            <div class="online-users">
+                <h3>
+                    👥 Online Staff
+                    <span class="online-count" id="onlineCount">0</span>
+                </h3>
+                <div class="users-list" id="usersList">
+                    <!-- Users will be populated by JavaScript -->
+                </div>
+            </div>
+            <div class="quick-stats">
+                <h4>📊 Quick Stats</h4>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-value" id="totalUsers">0</span>
+                        <div class="stat-label">Total Users</div>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value" id="availableUsers">0</span>
+                        <div class="stat-label">Available</div>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value" id="busyUsers">0</span>
+                        <div class="stat-label">Busy</div>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value" id="onAirUsers">0</span>
+                        <div class="stat-label">On Air</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab Content -->
+        <div class="tab-content active" id="mainChat">
+            <div class="chat-container">
+                <div class="chat-header">
+                    <h3>🌐 Main Chat Room</h3>
+                    <div class="chat-info">
+                        <div class="online-indicator">
+                            <div class="online-dot"></div>
+                            <span>Live Communication</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="messages" id="mainMessages">
+                    <!-- Messages will be populated by JavaScript -->
+                </div>
+                <div class="message-input-container">
+                    <div class="typing-indicator" id="mainTypingIndicator"></div>
+                    <div class="message-input">
+                        <input type="text" id="mainMessageText" placeholder="Type your message here...">
+                        <button class="send-btn" id="sendMainBtn">📤 Send</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-content" id="privateMessages">
+            <div class="private-messages-container">
+                <div class="conversations-header">
+                    <h3>📩 Private Messages</h3>
+                    <button class="new-conversation-btn" id="newConversationBtn">+ New</button>
+                </div>
+                <div class="conversations-list" id="conversationsList"></div>
+                <div class="private-chat">
+                    <div id="privateChatHeader" style="display:none;">
+                        <span id="participantAvatar"></span>
+                        <span id="participantName"></span>
+                        <span id="participantRole"></span>
+                        <button id="closeChatBtn">Close</button>
+                    </div>
+                    <div id="privateMessages">
+                        <div class="no-conversation">Select a conversation to start chatting</div>
+                    </div>
+                    <div id="privateMessageInput" style="display:none;">
+                        <input type="text" id="privateMessageText" placeholder="Type a private message...">
+                        <button class="send-btn" id="sendPrivateBtn">Send</button>
+                    </div>
+                </div>
+            </div>
+            <!-- New Conversation Modal -->
+            <div id="newConversationModal" style="display:none;">
+                <div class="modal-content">
+                    <h4>Start New Conversation</h4>
+                    <div id="availableUsers"></div>
+                    <button id="closeNewConversationModal">Close</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-content" id="noticeBoard">
+            <div class="notice-board-container">
+                <h3>📋 Official Notice Board</h3>
+                <div id="noticeList"></div>
+                <div class="notice-input-container">
+                    <textarea id="noticeText" placeholder="Type a new notice..."></textarea>
+                    <button class="send-btn" id="sendNoticeBtn">📢 Post Notice</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-content" id="adminPanel">
+            <div class="admin-panel-container">
+                <h3>⚙️ Admin Panel</h3>
+                <div>
+                    <h4>Pending Registrations</h4>
+                    <div id="pendingRegistrations"></div>
+                </div>
+                <div>
+                    <h4>Registered Users</h4>
+                    <div id="adminUserList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+    <script src="private-messages.js"></script>
+    <script src="notice-board.js"></script>
+    <script src="admin-panel.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon FM Radio - Login</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="login-page">
+    <div class="login-screen">
+        <div class="login-box">
+            <div class="logo-circle">
+                Mon<br>FM
+            </div>
+            <h1>Mon FM Radio</h1>
+            <p class="station-info">100.5MHZ - KASULU KIGOMA</p>
+            <p class="tagline">Jisikie wa Tofauti</p>
+            
+            <form id="loginForm">
+                <input type="text" id="username" placeholder="Your Name" required>
+                <input type="password" id="password" placeholder="Password" required minlength="6">
+                <select id="roleSelect" required>
+                    <option value="">Select Your Role</option>
+                    <option value="Director">Director</option>
+                    <option value="Station Manager">Station Manager</option>
+                    <option value="Program Manager">Program Manager</option>
+                    <option value="Presenter">Presenter/DJ</option>
+                    <option value="Technical">Technical Staff</option>
+                    <option value="Journalist">Journalist</option>
+                    <option value="Marketing">Marketing</option>
+                    <option value="General Staff">General Staff</option>
+                </select>
+                <button type="submit" class="login-btn">Join Communication System</button>
+            </form>
+
+            <div class="auth-options">
+                <p>New staff member? <a href="register.html" id="registerLink">Register Here</a></p>
+            </div>
+            
+            <div class="login-footer">
+                <p>Internal Communication System</p>
+                <p>Authorized Personnel Only</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="login.js"></script>
+</body>
+</html>
